@@ -33,7 +33,7 @@ The main components include:
 
 The following diagram illustrates the architecture implemented for this proof of concept.
 
-![Olist Data Engineering Architecture](images/olist-architecture.png)
+![Olist Data Engineering Architecture](screenshots/olist-architecture.png)
 
 ### Architecture Workflow
 
