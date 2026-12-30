@@ -1,0 +1,216 @@
+version: 2
+
+models:
+  - name: fact_order_items
+    description: >
+      Fact table containing one record per order item.
+      Combines order, product, seller and financial information
+      for Olist order-item analysis.
+
+    columns:
+      - name: order_id
+        description: "Unique identifier of the customer order."
+        data_tests:
+          - not_null
+
+      - name: order_item_id
+        description: "Sequential item number within an order."
+        data_tests:
+          - not_null
+
+      - name: product_id
+        description: "Identifier of the purchased product."
+        data_tests:
+          - not_null
+
+      - name: seller_id
+        description: "Identifier of the seller fulfilling the item."
+        data_tests:
+          - not_null
+
+      - name: price
+        description: "Price of the product item."
+        data_tests:
+          - not_null
+
+      - name: freight_value
+        description: "Freight charge associated with the item."
+        data_tests:
+          - not_null
+
+      - name: item_total_value
+        description: "Product price plus freight value."
+        data_tests:
+          - not_null
+
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - order_id
+              - order_item_id
+
+  - name: fact_payments
+    description: "Payment-level fact table containing payment transactions for each order."
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - order_id
+              - payment_sequential
+    columns:
+      - name: order_id
+        data_tests:
+          - not_null
+
+      - name: payment_sequential
+        data_tests:
+          - not_null
+
+      - name: payment_type
+        data_tests:
+          - not_null
+
+      - name: payment_value
+        data_tests:
+          - not_null
+
+  - name: fact_reviews
+    description: "Review-level fact table containing customer review scores and comments for each order."
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - review_id
+              - order_id
+    columns:
+      - name: review_id
+        data_tests:
+          - not_null
+
+      - name: order_id
+        data_tests:
+          - not_null
+
+      - name: review_score
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [1, 2, 3, 4, 5]
+                quote: false
+
+  - name: dim_customers
+    description: "Customer dimension containing customer identifiers and geographic attributes."
+    columns:
+      - name: customer_id
+        data_tests:
+          - not_null
+          - unique
+
+      - name: customer_unique_id
+        data_tests:
+          - not_null
+
+      - name: customer_zip_code_prefix
+        data_tests:
+          - not_null
+
+      - name: customer_city
+        data_tests:
+          - not_null
+
+      - name: customer_state
+        data_tests:
+          - not_null
+
+  - name: dim_products
+    description: "Product dimension containing product attributes and category translation information."
+    columns:
+      - name: product_id
+        data_tests:
+          - not_null
+          - unique
+
+      - name: product_category_display
+        data_tests:
+          - not_null
+
+      - name: category_translation_status
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - "Translated"
+                  - "Translation Missing"
+                  - "Missing Category"
+
+  - name: dim_sellers
+    description: "Seller dimension containing seller identifiers and geographic attributes."
+    columns:
+      - name: seller_id
+        data_tests:
+          - not_null
+          - unique
+
+      - name: seller_zip_code_prefix
+        data_tests:
+          - not_null
+
+      - name: seller_city
+        data_tests:
+          - not_null
+
+      - name: seller_state
+        data_tests:
+          - not_null
+
+  - name: dim_orders
+    description: "Order-level lookup containing customer references, order status and lifecycle timestamps."
+    columns:
+      - name: order_id
+        data_tests:
+          - not_null
+          - unique
+
+      - name: customer_id
+        data_tests:
+          - not_null
+
+      - name: order_status
+        data_tests:
+          - not_null
+
+      - name: order_purchase_timestamp
+        data_tests:
+          - not_null
+
+  - name: dim_date
+    description: "Calendar dimension generated from the order purchase date range."
+    columns:
+      - name: date_key
+        data_tests:
+          - not_null
+          - unique
+
+      - name: full_date
+        data_tests:
+          - not_null
+          - unique
+
+      - name: year
+        data_tests:
+          - not_null
+
+      - name: month_number
+        data_tests:
+          - not_null
+
+      - name: day_of_month
+        data_tests:
+          - not_null
+
+      - name: is_weekend
+        data_tests:
+          - not_null

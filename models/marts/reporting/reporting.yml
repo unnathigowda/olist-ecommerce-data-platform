@@ -1,0 +1,173 @@
+version: 2
+
+models:
+  - name: rpt_sales_performance
+    description: "Monthly sales performance reporting model aggregated from order item transactions."
+    columns:
+      - name: order_month
+        data_tests:
+          - not_null
+          - unique
+
+      - name: total_orders
+        data_tests:
+          - not_null
+
+      - name: total_items_sold
+        data_tests:
+          - not_null
+
+      - name: product_value
+        data_tests:
+          - not_null
+
+      - name: freight_value
+        data_tests:
+          - not_null
+
+      - name: total_item_value
+        data_tests:
+          - not_null
+
+  - name: rpt_product_performance
+    description: "Product-level reporting model containing sales, order volume and category performance."
+    columns:
+      - name: product_id
+        data_tests:
+          - not_null
+          - unique
+
+      - name: product_category_display
+        data_tests:
+          - not_null
+
+      - name: category_translation_status
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - "Translated"
+                  - "Translation Missing"
+                  - "Missing Category"
+
+      - name: total_items_sold
+        data_tests:
+          - not_null
+
+      - name: total_orders
+        data_tests:
+          - not_null
+
+      - name: product_value
+        data_tests:
+          - not_null
+
+      - name: freight_value
+        data_tests:
+          - not_null
+
+      - name: total_item_value
+        data_tests:
+          - not_null
+
+  - name: rpt_seller_performance
+    description: "Seller-level reporting model covering sales, order volume and delivery performance."
+    columns:
+      - name: seller_id
+        data_tests:
+          - not_null
+          - unique
+
+      - name: total_items_sold
+        data_tests:
+          - not_null
+
+      - name: total_orders
+        data_tests:
+          - not_null
+
+      - name: product_value
+        data_tests:
+          - not_null
+
+      - name: freight_value
+        data_tests:
+          - not_null
+
+      - name: total_item_value
+        data_tests:
+          - not_null
+
+      - name: delivered_items
+        data_tests:
+          - not_null
+
+      - name: on_time_delivered_items
+        data_tests:
+          - not_null
+
+
+
+  - name: rpt_payment_analysis
+    description: "Payment method reporting model containing transaction volumes, payment values and instalment metrics."
+    columns:
+      - name: payment_type
+        data_tests:
+          - not_null
+          - unique
+
+      - name: total_transactions
+        data_tests:
+          - not_null
+
+      - name: total_orders
+        data_tests:
+          - not_null
+
+      - name: total_payment_value
+        data_tests:
+          - not_null
+
+      - name: average_payment_value
+        data_tests:
+          - not_null
+
+      - name: payment_value_percentage
+        data_tests:
+          - not_null
+          
+          
+          
+  - name: rpt_customer_reviews
+    description: "Customer review reporting model aggregated by review score and comment availability."
+    columns:
+      - name: review_score
+        data_tests:
+          - not_null
+          - unique
+          - accepted_values:
+              arguments:
+                values: [1, 2, 3, 4, 5]
+                quote: false
+
+      - name: total_reviews
+        data_tests:
+          - not_null
+
+      - name: review_percentage
+        data_tests:
+          - not_null
+
+      - name: reviews_with_comments
+        data_tests:
+          - not_null
+
+      - name: reviews_without_comments
+        data_tests:
+          - not_null
+
+      - name: comment_percentage
+        data_tests:
+          - not_null
+

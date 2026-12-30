@@ -1,0 +1,109 @@
+version: 2
+
+models:
+  - name: stg_orders
+    description: "Cleaned Olist order records."
+    columns:
+      - name: order_id
+        description: "Unique identifier for each order."
+        data_tests:
+          - not_null
+          - unique
+
+      - name: customer_id
+        data_tests:
+          - not_null
+
+  - name: stg_order_items
+    description: "Cleaned Olist order item records."
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - order_id
+              - order_item_id
+    columns:
+      - name: order_id
+        data_tests:
+          - not_null
+
+      - name: order_item_id
+        data_tests:
+          - not_null
+
+  - name: stg_customers
+    description: "Cleaned Olist customer records."
+    columns:
+      - name: customer_id
+        data_tests:
+          - not_null
+          - unique
+
+  - name: stg_products
+    description: "Cleaned Olist product records."
+    columns:
+      - name: product_id
+        data_tests:
+          - not_null
+          - unique
+
+  - name: stg_sellers
+    description: "Cleaned Olist seller records."
+    columns:
+      - name: seller_id
+        data_tests:
+          - not_null
+          - unique
+
+  - name: stg_payments
+    description: "Cleaned Olist payment records."
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - order_id
+              - payment_sequential
+    columns:
+      - name: order_id
+        data_tests:
+          - not_null
+
+      - name: payment_sequential
+        data_tests:
+          - not_null
+
+  
+
+  - name: stg_reviews
+    description: "Cleaned Olist review records."
+    columns:
+      - name: review_id
+        data_tests:
+          - not_null
+
+      - name: order_id
+        data_tests:
+          - not_null
+
+      - name: review_score
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [1, 2, 3, 4, 5]
+                quote: false
+
+  - name: stg_category_translation
+    description: "Cleaned product category translations."
+    columns:
+      - name: product_category_name
+        data_tests:
+          - not_null
+          - unique
+
+  - name: stg_geolocation
+    description: "Cleaned Olist geolocation records."
+    columns:
+      - name: geolocation_zip_code_prefix
+        data_tests:
+          - not_null

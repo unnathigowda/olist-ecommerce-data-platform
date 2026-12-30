@@ -1,0 +1,34 @@
+version: 2
+
+sources:
+  - name: olist_raw
+    database: awsdatacatalog
+    schema: olist_retail_db
+    description: "Raw Olist e-commerce dataset tables stored in AWS Glue Data Catalog."
+    tables:
+      - name: raw_orders
+        description: "Raw Olist orders data from the source CSV."
+
+      - name: raw_order_items
+        description: "Raw Olist order item records."
+    
+      - name: raw_customers_fixed
+        description: "Corrected raw Olist customer records."
+
+      - name: raw_products
+        description: "Raw Olist product records."
+    
+      - name: raw_sellers_fixed
+        description: "Corrected raw Olist seller records."
+
+      - name: raw_payments
+        description: "Raw Olist payment transaction records."
+    
+      - name: reviews_parquet
+        description: "Corrected Olist review records stored in Parquet format."
+
+      - name: raw_category_translation
+        description: "Raw product category translations."
+
+      - name: raw_geolocation_fixed
+        description: "Corrected raw Olist geolocation records."
