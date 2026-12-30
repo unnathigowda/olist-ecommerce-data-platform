@@ -1,22 +1,30 @@
 # Olist E-Commerce Data Platform & Business Intelligence
 
-An end-to-end data engineering and business intelligence project built using **AWS, dbt Core, Amazon Athena, and Power BI**. This project transforms raw Brazilian e-commerce data into structured, tested analytical models and business-ready reporting datasets.
+An end-to-end data engineering and business intelligence project built using **AWS, dbt Core, Amazon Athena, Python, and Power BI**.
+
+This project transforms raw Brazilian e-commerce data into structured, tested, and business-ready analytical datasets, demonstrating how cloud technologies and modern data transformation practices can support data-driven decision-making.
 
 ## Project Overview
 
-The project uses the Olist Brazilian E-Commerce dataset to build a cloud-based analytical data platform. Raw datasets are stored in Amazon S3, queried through Amazon Athena, transformed using dbt, and prepared for business intelligence reporting in Power BI.
+The project uses the Olist Brazilian E-Commerce dataset to develop a cloud-based analytical data platform.
 
-The goal is to demonstrate practical data engineering skills, including data ingestion, transformation, modelling, testing, data quality validation, and analytics.
+Raw datasets are stored in Amazon S3, catalogued using AWS Glue, queried through Amazon Athena, and transformed using dbt Core. The resulting analytical models are connected to Power BI to support business reporting and visualisation.
+
+The project covers the end-to-end data workflow, from raw data preparation and transformation to data quality testing, dimensional modelling, and business intelligence.
 
 ## Architecture
 
-**Data flow:**
+The following architecture illustrates the flow of data through the platform, from raw source datasets to business intelligence reporting.
+
+![Olist Data Platform Architecture](images/olist-architecture.png)
+
+**Architecture workflow:**
 
 1. **Amazon S3** – Stores the raw Olist source datasets.
 2. **AWS Glue Data Catalog** – Maintains metadata and table definitions.
-3. **Amazon Athena** – Provides serverless SQL querying over the S3 data.
-4. **dbt Core** – Builds staging, intermediate, core, and reporting models.
-5. **Power BI** – Connects to the analytical datasets for business intelligence and visualisation.
+3. **Amazon Athena** – Provides serverless SQL querying over data stored in S3.
+4. **dbt Core** – Transforms raw data into staging, intermediate, core, and reporting models.
+5. **Power BI** – Connects to the analytical datasets to create business intelligence dashboards.
 
 ## Technology Stack
 
@@ -26,21 +34,36 @@ The goal is to demonstrate practical data engineering skills, including data ing
 | AWS Glue Data Catalog | Metadata management |
 | Amazon Athena | Serverless SQL querying |
 | dbt Core | Data transformation and modelling |
-| SQL | Data cleaning and transformation |
+| SQL | Data cleaning, transformation and analysis |
 | Python | Data preparation and supporting tasks |
-| Power BI | Business intelligence and dashboards |
-| Git & GitHub | Version control |
+| Power BI | Business intelligence and visualisation |
+| Git & GitHub | Version control and project documentation |
 
 ## Data Modelling
 
-The dbt project follows a layered modelling approach:
+The dbt project follows a layered modelling approach to organise transformations and create reusable analytical datasets.
 
-- **Staging:** Standardises and prepares raw source data.
-- **Intermediate:** Builds reusable transformation logic and enriches order item data.
-- **Core marts:** Creates fact and dimension tables for analytical use.
-- **Reporting marts:** Produces business-focused datasets for reporting.
+### 1. Staging Layer
 
-### Core models
+Standardises and prepares raw source data for downstream transformations.
+
+Includes staging models for:
+- Orders
+- Order items
+- Customers
+- Products
+- Sellers
+- Payments
+- Reviews
+- Other supporting datasets
+
+### 2. Intermediate Layer
+
+Contains reusable transformation logic and enriches order item data by combining relevant information from multiple sources.
+
+### 3. Core Marts
+
+Creates fact and dimension tables using dimensional modelling principles.
 
 **Fact tables**
 - `fact_order_items`
@@ -54,7 +77,10 @@ The dbt project follows a layered modelling approach:
 - `dim_sellers`
 - `dim_date`
 
-### Reporting models
+### 4. Reporting Marts
+
+Creates business-focused datasets to support reporting and analytical requirements.
+
 - `rpt_sales_performance`
 - `rpt_product_performance`
 - `rpt_seller_performance`
@@ -63,15 +89,27 @@ The dbt project follows a layered modelling approach:
 
 ## Data Quality & Testing
 
-Data quality was incorporated into the transformation workflow using dbt tests.
+Data quality was incorporated into the transformation workflow using dbt tests and validation checks.
 
-- Built 23 dbt models.
-- Executed 111 dbt tests.
-- Successfully completed the full dbt build with **134 PASS, 0 WARN, and 0 ERROR** results.
-- Implemented data validation and reconciliation checks for key analytical outputs.
-- Validated reporting metrics against the underlying transformed datasets.
+The completed dbt build achieved:
+
+| Validation | Result |
+|---|---:|
+| dbt models built | 23 |
+| dbt tests executed | 111 |
+| Total successful build results | 134 |
+| Warnings | 0 |
+| Errors | 0 |
+
+Additional validation included:
+- Testing key model relationships and data integrity.
+- Checking for null and duplicate values where applicable.
+- Validating business metrics across analytical models.
+- Reconciling key reporting figures against transformed datasets.
 
 ## Key Results
+
+The following metrics were obtained from the transformed Olist datasets.
 
 | Metric | Result |
 |---|---:|
@@ -82,34 +120,53 @@ Data quality was incorporated into the transformation workflow using dbt tests.
 | Total item value | R$15,843,553.24 |
 | Total payment value | R$16,008,872.12 |
 
-## Power BI Dashboard
+## Power BI Dashboard – Executive Overview
 
-The Power BI dashboard provides an overview of e-commerce performance, including:
+The first version of the Power BI dashboard provides a high-level overview of Olist's e-commerce performance.
 
-- Total orders
-- Total item value
-- Active customers
-- Average review score
-- Monthly sales trends
-- Order status distribution
+![Executive Overview Dashboard](screenshots/executive-overview.png)
 
-The dashboard connects to the analytical data models through the Amazon Athena ODBC connector.
+### Current Dashboard Features
+
+- Total Orders
+- Total Item Value
+- Active Customers
+- Average Review Score
+- Monthly Sales Value Trend
+- Order Status Distribution
+
+### Future Enhancements
+
+This dashboard currently represents the initial Executive Overview page. As the project evolves, I plan to expand the reporting layer and introduce additional KPIs, deeper analysis, and more interactive dashboard pages.
+
+Planned enhancements include:
+
+- Product performance and category-level insights.
+- Seller performance and delivery analysis.
+- Customer purchasing behaviour and trends.
+- Payment trends and review insights.
+- Additional business KPIs and analytical views.
+
+The objective is to progressively develop this into a more comprehensive e-commerce business intelligence solution.
 
 ## Repository Structure
 
 ```text
 olist_data_platform/
+│
 ├── models/
 │   ├── staging/
 │   ├── intermediate/
 │   └── marts/
 │       ├── core/
 │       └── reporting/
+│
 ├── tests/
 ├── macros/
 ├── analyses/
 ├── seeds/
 ├── snapshots/
+│
 ├── dbt_project.yml
 ├── packages.yml
 ├── package-lock.yml
@@ -118,12 +175,29 @@ olist_data_platform/
 
 ## Running the dbt Project
 
-After configuring the required AWS credentials and dbt profile locally:
+To run this project locally, configure the required AWS credentials and dbt profile first.
+
+Install dependencies:
 
 ```bash
 dbt deps
+```
+
+Check the dbt connection:
+
+```bash
 dbt debug
+```
+
+Build models and execute tests:
+
+```bash
 dbt build
+```
+
+Generate dbt documentation:
+
+```bash
 dbt docs generate
 ```
 
@@ -131,17 +205,18 @@ dbt docs generate
 
 ## Project Outcomes
 
-This project demonstrates the ability to:
+This project demonstrates practical experience in:
 
-- Build a cloud-based analytical data pipeline using AWS.
-- Transform raw datasets into structured analytical models.
-- Apply dimensional modelling concepts using fact and dimension tables.
-- Implement automated data quality testing with dbt.
-- Reconcile business metrics across transformation layers.
-- Connect cloud-based analytical datasets to Power BI.
-- Manage and document a data engineering project using Git and GitHub.
+- Building a cloud-based analytical data platform using AWS.
+- Working with Amazon S3, AWS Glue, and Athena.
+- Transforming raw datasets using dbt Core and SQL.
+- Applying dimensional modelling concepts using fact and dimension tables.
+- Implementing automated data quality tests.
+- Validating and reconciling analytical business metrics.
+- Connecting cloud-based analytical datasets to Power BI.
+- Managing and documenting a data engineering project using Git and GitHub.
 
 ---
 
 **Project:** Olist E-Commerce Data Platform  
-**Focus:** Data Engineering | Cloud Data Warehousing | SQL | dbt | Business Intelligence
+**Focus:** Data Engineering | AWS | SQL | dbt | Data Warehousing | Business Intelligence
