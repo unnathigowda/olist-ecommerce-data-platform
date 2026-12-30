@@ -1,37 +1,55 @@
-# Olist E-Commerce Data Platform & Business Intelligence
+# Olist E-Commerce Data Engineering & Analytics – Proof of Concept
 
-An end-to-end data engineering and business intelligence project built using **AWS, dbt Core, Amazon Athena, Python, and Power BI**.
+An end-to-end data engineering and business intelligence proof of concept built using **AWS, dbt Core, SQL, Python and Power BI**.
 
-This project transforms raw Brazilian e-commerce data into structured, tested, and business-ready analytical datasets, demonstrating how cloud technologies and modern data transformation practices can support data-driven decision-making.
+This project explores how cloud-based data services and modern data transformation practices can be combined to build an analytical workflow, transforming raw e-commerce datasets into structured data models and business-ready insights.
+
+## Project Motivation
+
+Building on my previous professional experience in data engineering and enterprise data warehousing, I wanted to independently explore how AWS services, dbt Core and Power BI could work together in an end-to-end analytical workflow.
+
+For this project, I chose the Olist Brazilian E-Commerce dataset and developed a proof of concept to experiment with cloud-based data storage, SQL transformations, dimensional modelling, data quality testing and business intelligence.
+
+The objective was to extend my existing data engineering experience by working more deeply with AWS services and implementing an analytical workflow from raw datasets through to business reporting.
+
+Rather than aiming to build a production-ready enterprise platform, I focused on implementing the core components, understanding how they integrate, and validating the results at each stage.
 
 ## Project Overview
 
-The project uses the Olist Brazilian E-Commerce dataset to develop a cloud-based analytical data platform.
+The project follows the journey of raw e-commerce data through different stages of an analytical data workflow.
 
-Raw datasets are stored in Amazon S3, catalogued using AWS Glue, queried through Amazon Athena, and transformed using dbt Core. The resulting analytical models are connected to Power BI to support business reporting and visualisation.
+The main components include:
 
-The project covers the end-to-end data workflow, from raw data preparation and transformation to data quality testing, dimensional modelling, and business intelligence.
+- Storing and organising raw datasets in Amazon S3.
+- Preparing cleaned datasets and working with Parquet files.
+- Managing table metadata through AWS Glue Data Catalog.
+- Querying datasets using Amazon Athena.
+- Building structured transformation models using dbt Core.
+- Creating fact and dimension tables for analytical use.
+- Developing reporting datasets for business intelligence.
+- Connecting transformed datasets to Power BI through the Amazon Athena ODBC connector.
 
 ## Architecture
 
-The following architecture illustrates the flow of data through the platform, from raw source datasets to business intelligence reporting.
+The following diagram illustrates the architecture implemented for this proof of concept.
 
-![Olist Data Platform Architecture](images/olist-architecture.png)
+![Olist Data Engineering Architecture](images/olist-architecture.png)
 
-**Architecture workflow:**
+### Architecture Workflow
 
-1. **Amazon S3** – Stores the raw Olist source datasets.
-2. **AWS Glue Data Catalog** – Maintains metadata and table definitions.
-3. **Amazon Athena** – Provides serverless SQL querying over data stored in S3.
-4. **dbt Core** – Transforms raw data into staging, intermediate, core, and reporting models.
-5. **Power BI** – Connects to the analytical datasets to create business intelligence dashboards.
+1. **Data Source:** Started with nine CSV files from the Olist Brazilian E-Commerce dataset.
+2. **Amazon S3:** Uploaded and organised raw datasets and prepared cleaned Parquet data.
+3. **AWS Glue Data Catalog:** Created and managed table metadata and definitions.
+4. **Amazon Athena:** Queried the datasets using SQL.
+5. **dbt Core:** Developed staging, intermediate, core and reporting models.
+6. **Power BI:** Connected to the analytical models and created an initial executive overview dashboard.
 
 ## Technology Stack
 
 | Technology | Purpose |
 |---|---|
 | Amazon S3 | Cloud data storage |
-| AWS Glue Data Catalog | Metadata management |
+| AWS Glue Data Catalog | Metadata and table management |
 | Amazon Athena | Serverless SQL querying |
 | dbt Core | Data transformation and modelling |
 | SQL | Data cleaning, transformation and analysis |
@@ -39,47 +57,77 @@ The following architecture illustrates the flow of data through the platform, fr
 | Power BI | Business intelligence and visualisation |
 | Git & GitHub | Version control and project documentation |
 
-## Data Modelling
+## Dataset
 
-The dbt project follows a layered modelling approach to organise transformations and create reusable analytical datasets.
+The project uses the **Olist Brazilian E-Commerce Public Dataset**, which contains information about e-commerce orders, customers, products, sellers, payments, reviews and geographical locations.
+
+The dataset includes nine primary CSV files:
+
+- Customers
+- Orders
+- Order items
+- Payments
+- Products
+- Sellers
+- Reviews
+- Geolocation
+- Product category translation
+
+The different datasets were explored, prepared and organised for downstream querying and transformation.
+
+## Data Transformation & Modelling
+
+I used dbt Core to organise the transformation workflow into multiple layers.
 
 ### 1. Staging Layer
 
-Standardises and prepares raw source data for downstream transformations.
+The staging layer standardises and prepares the raw source datasets for downstream transformations.
 
-Includes staging models for:
-- Orders
-- Order items
-- Customers
-- Products
-- Sellers
-- Payments
-- Reviews
-- Other supporting datasets
+Staging models were created for the main source entities, including:
+
+- `stg_orders`
+- `stg_order_items`
+- `stg_customers`
+- `stg_products`
+- `stg_sellers`
+- `stg_payments`
+- `stg_reviews`
+
+Additional staging models cover the supporting source datasets.
 
 ### 2. Intermediate Layer
 
-Contains reusable transformation logic and enriches order item data by combining relevant information from multiple sources.
+The intermediate layer contains reusable transformation logic and combines relevant information from different source datasets.
 
-### 3. Core Marts
+For example:
 
-Creates fact and dimension tables using dimensional modelling principles.
+- `int_order_items_enriched`
+
+This model enriches order item data for downstream analytical modelling.
+
+### 3. Core Layer
+
+The core layer contains fact and dimension models designed to organise the data for analytical queries.
 
 **Fact tables**
+
 - `fact_order_items`
 - `fact_payments`
 - `fact_reviews`
 
 **Dimension tables**
+
 - `dim_orders`
 - `dim_customers`
 - `dim_products`
 - `dim_sellers`
 - `dim_date`
 
-### 4. Reporting Marts
+### 4. Reporting Layer
 
-Creates business-focused datasets to support reporting and analytical requirements.
+The reporting layer contains business-focused datasets designed to support analysis and Power BI reporting.
+
+The reporting models include:
 
 - `rpt_sales_performance`
 - `rpt_product_performance`
@@ -87,29 +135,35 @@ Creates business-focused datasets to support reporting and analytical requiremen
 - `rpt_payment_analysis`
 - `rpt_customer_reviews`
 
-## Data Quality & Testing
+## Data Quality & Validation
 
-Data quality was incorporated into the transformation workflow using dbt tests and validation checks.
+An important part of the project was exploring how data quality checks could be incorporated into a dbt transformation workflow.
 
-The completed dbt build achieved:
+I implemented dbt tests and additional validation checks to assess the reliability of the analytical models.
 
-| Validation | Result |
+### dbt Build Results
+
+| Metric | Result |
 |---|---:|
 | dbt models built | 23 |
 | dbt tests executed | 111 |
-| Total successful build results | 134 |
+| Successful build results | 134 |
 | Warnings | 0 |
 | Errors | 0 |
 
-Additional validation included:
-- Testing key model relationships and data integrity.
-- Checking for null and duplicate values where applicable.
-- Validating business metrics across analytical models.
+Additional validation activities included:
+
+- Checking model relationships and data integrity.
+- Testing for null and duplicate values where applicable.
+- Validating important business metrics.
 - Reconciling key reporting figures against transformed datasets.
+- Reviewing the consistency of outputs across analytical models.
 
-## Key Results
+The full dbt build completed successfully with no warnings or errors.
 
-The following metrics were obtained from the transformed Olist datasets.
+## Key Dataset Metrics
+
+Some of the key metrics obtained from the transformed datasets are shown below.
 
 | Metric | Result |
 |---|---:|
@@ -120,9 +174,13 @@ The following metrics were obtained from the transformed Olist datasets.
 | Total item value | R$15,843,553.24 |
 | Total payment value | R$16,008,872.12 |
 
-## Power BI Dashboard – Executive Overview
+These metrics were used to validate the transformation outputs and support the initial business intelligence reporting.
 
-The first version of the Power BI dashboard provides a high-level overview of Olist's e-commerce performance.
+## Power BI – Executive Overview
+
+As part of the proof of concept, I connected the transformed analytical datasets to Power BI using the Amazon Athena ODBC connector.
+
+The first dashboard page is an **Executive Overview**, designed to provide a high-level snapshot of e-commerce performance.
 
 ![Executive Overview Dashboard](screenshots/executive-overview.png)
 
@@ -137,17 +195,19 @@ The first version of the Power BI dashboard provides a high-level overview of Ol
 
 ### Future Enhancements
 
-This dashboard currently represents the initial Executive Overview page. As the project evolves, I plan to expand the reporting layer and introduce additional KPIs, deeper analysis, and more interactive dashboard pages.
+The current dashboard represents the initial Executive Overview page developed as part of this proof of concept.
 
-Planned enhancements include:
+There is scope to expand the dashboard as the project evolves, with additional KPIs, deeper business analysis and more interactive reporting pages.
 
-- Product performance and category-level insights.
+Potential enhancements include:
+
+- Product and category performance analysis.
 - Seller performance and delivery analysis.
 - Customer purchasing behaviour and trends.
-- Payment trends and review insights.
+- Payment analysis and review insights.
 - Additional business KPIs and analytical views.
 
-The objective is to progressively develop this into a more comprehensive e-commerce business intelligence solution.
+The intention is to progressively expand the initial dashboard into a more comprehensive e-commerce business intelligence solution.
 
 ## Repository Structure
 
@@ -175,27 +235,27 @@ olist_data_platform/
 
 ## Running the dbt Project
 
-To run this project locally, configure the required AWS credentials and dbt profile first.
+To explore and run the project locally, configure the required AWS credentials and dbt profile first.
 
-Install dependencies:
+### Install dependencies
 
 ```bash
 dbt deps
 ```
 
-Check the dbt connection:
+### Test the connection
 
 ```bash
 dbt debug
 ```
 
-Build models and execute tests:
+### Build models and execute tests
 
 ```bash
 dbt build
 ```
 
-Generate dbt documentation:
+### Generate dbt documentation
 
 ```bash
 dbt docs generate
@@ -203,20 +263,25 @@ dbt docs generate
 
 **Note:** AWS credentials and local `profiles.yml` configuration are not included in this repository.
 
-## Project Outcomes
+## Key Learnings
 
-This project demonstrates practical experience in:
+Working through this project allowed me to extend my previous data engineering experience and explore additional technologies and workflows.
 
-- Building a cloud-based analytical data platform using AWS.
-- Working with Amazon S3, AWS Glue, and Athena.
-- Transforming raw datasets using dbt Core and SQL.
-- Applying dimensional modelling concepts using fact and dimension tables.
-- Implementing automated data quality tests.
-- Validating and reconciling analytical business metrics.
-- Connecting cloud-based analytical datasets to Power BI.
-- Managing and documenting a data engineering project using Git and GitHub.
+Some of the key areas I worked on include:
+
+- Working with AWS cloud storage and data services.
+- Exploring AWS Glue Data Catalog and Amazon Athena.
+- Preparing and querying structured datasets.
+- Organising SQL transformations using dbt Core.
+- Implementing layered data modelling.
+- Building fact and dimension tables.
+- Applying automated data quality testing.
+- Validating and reconciling analytical results.
+- Connecting cloud-based analytical models to Power BI.
+- Managing project development and version control using Git and GitHub.
 
 ---
 
-**Project:** Olist E-Commerce Data Platform  
-**Focus:** Data Engineering | AWS | SQL | dbt | Data Warehousing | Business Intelligence
+**Project Type:** Personal Project / Proof of Concept
+
+**Focus Areas:** Data Engineering | AWS | SQL | dbt | Data Warehousing | Data Modelling | Business Intelligence
